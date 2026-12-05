@@ -10,19 +10,24 @@ export function PosterBackdrop({ palette, children, className = '' }: { palette:
     <div
       className={`absolute inset-0 overflow-hidden ${className}`}
       style={{
-        background: `radial-gradient(120% 90% at 85% 10%, ${palette.via} 0%, transparent 60%),
-          radial-gradient(90% 80% at 0% 100%, ${palette.from} 0%, transparent 70%),
+        background: `radial-gradient(120% 90% at 85% 10%, ${palette.via} 0%, transparent 62%),
+          radial-gradient(90% 80% at 10% 95%, #163832 0%, transparent 68%),
           linear-gradient(160deg, ${palette.from} 0%, ${palette.to} 100%)`,
       }}
     >
       <div
         aria-hidden
-        className="absolute -right-1/4 -top-1/3 h-[140%] w-[70%] rotate-[18deg] opacity-40 blur-2xl"
-        style={{ background: `linear-gradient(90deg, transparent, ${palette.accent}55, transparent)` }}
+        className="absolute -right-1/4 -top-1/3 h-[140%] w-[70%] rotate-[18deg] opacity-45 blur-2xl"
+        style={{ background: `linear-gradient(90deg, transparent, ${palette.accent}66, transparent)` }}
+      />
+      <div
+        aria-hidden
+        className="absolute -bottom-1/4 -left-1/4 h-[80%] w-[65%] rounded-full opacity-25 blur-3xl"
+        style={{ background: `radial-gradient(circle, ${palette.accent}44, transparent 70%)` }}
       />
       <div aria-hidden className="absolute inset-0 opacity-[0.18] [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_1px,transparent_1px,transparent_4px)]" />
       {children}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#051F20]/95 via-[#051F20]/20 to-transparent" />
     </div>
   );
 }
@@ -98,7 +103,7 @@ export function SeriesMark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-1.5 ${className}`}>
       <svg viewBox="0 0 24 32" className="h-[1.1em] w-auto" aria-hidden>
-        <path d="M18 6c-1.8-1.8-4-2.6-6.5-2.6C7.6 3.4 5 5.6 5 9c0 7.6 14 4.6 14 11.6 0 3-2.8 5-6.4 5-3 0-5.4-1.2-7.2-3" fill="none" stroke="#e5132b" strokeWidth="4" strokeLinecap="round" />
+        <path d="M5 27V5h8.5c4 0 6.5 2.2 6.5 5.8s-2.5 5.8-6.5 5.8H5m7.5 0L20 27" fill="none" stroke="#8EB69B" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="font-sans text-[0.62em] font-bold tracking-[0.36em] text-mist">SERIES</span>
     </span>

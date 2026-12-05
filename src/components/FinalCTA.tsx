@@ -22,11 +22,11 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
 
   return (
     <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.18),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(20,184,166,0.26),rgba(99,102,241,0.14)_45%,transparent_72%)]" />
       <Particles count={36} />
 
       <motion.p
-        className="relative mb-6 text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2"
+        className="relative mb-6 text-[11px] font-bold uppercase tracking-[0.5em] text-[#5EEAD4]"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
@@ -67,7 +67,9 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
                 rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
                 data-cursor={c.cursor}
                 className={`flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
-                  c.primary ? 'bg-crimson text-white shadow-[0_0_50px_rgba(229,19,43,0.5)] hover:bg-crimson-2' : 'border border-white/25 text-bone hover:border-bone hover:bg-white/10'
+                  c.primary
+                    ? 'bg-gradient-to-r from-[#5EEAD4] via-[#8EB69B] to-[#DAF1DE] text-ink shadow-[0_0_50px_rgba(94,234,212,0.36)] hover:shadow-[0_0_65px_rgba(94,234,212,0.58)]'
+                    : 'border border-sage/30 text-bone hover:border-[#5EEAD4] hover:bg-ink-3/60'
                 }`}
               >
                 {c.primary && <span>▶</span>}

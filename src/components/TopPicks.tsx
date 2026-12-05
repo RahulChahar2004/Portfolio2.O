@@ -1,15 +1,16 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { topPicks } from '../data/portfolio';
+import { profile, topPicks } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 import { PosterBackdrop } from './Poster';
 import { RailButtons } from './Rail';
 
 export default function TopPicks() {
   const rail = useRef<HTMLDivElement>(null);
+  const first = profile.firstName.charAt(0) + profile.firstName.slice(1).toLowerCase();
   return (
     <>
-      <SectionHeading kicker="Top 10 · from the resume" title="Sushmita's Top Picks" />
+      <SectionHeading kicker="Top 10 · from the resume" title={`${first}'s Top Picks`} />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-2 overflow-x-auto py-6">
           {topPicks.map((pick, i) => (
@@ -23,12 +24,19 @@ export default function TopPicks() {
             >
               <span
                 aria-hidden
-                className="text-outline -mr-6 select-none font-display leading-[0.78] transition duration-500 group-hover:[-webkit-text-stroke-color:rgba(255,61,90,0.85)] sm:-mr-8"
-                style={{ fontSize: i === 9 ? 'clamp(9rem, 22vw, 15rem)' : 'clamp(11rem, 26vw, 19rem)', letterSpacing: i === 9 ? '-0.06em' : 0 }}
+                className="text-outline -mr-6 select-none font-display leading-[0.78] transition duration-500 group-hover:[-webkit-text-stroke-color:var(--pick-accent)] sm:-mr-8"
+                style={{
+                  ['--pick-accent' as string]: pick.palette.accent,
+                  fontSize: i === 9 ? 'clamp(9rem, 22vw, 15rem)' : 'clamp(11rem, 26vw, 19rem)',
+                  letterSpacing: i === 9 ? '-0.06em' : 0,
+                }}
               >
                 {i + 1}
               </span>
-              <div className="relative z-10 h-[85%] w-[150px] overflow-hidden rounded-lg shadow-[-12px_0_30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 sm:w-[180px]">
+              <div
+                className="relative z-10 h-[85%] w-[150px] overflow-hidden rounded-lg shadow-[-12px_0_30px_rgba(2,15,16,0.75)] ring-1 ring-sage/20 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/40 sm:w-[180px]"
+                style={{ boxShadow: `-12px 0 32px rgba(2,15,16,0.75), 0 0 28px -10px ${pick.palette.accent}55` }}
+              >
                 <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
                   <PosterBackdrop palette={pick.palette} />
                 </div>
